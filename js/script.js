@@ -1,6 +1,25 @@
 document.addEventListener('DOMContentLoaded', () => {
     
-    // 1. Scroll Effect for Navbar
+    // 1. Mobile Menu Logic
+    const menuBtn = document.getElementById('mobile-menu-btn');
+    const closeBtn = document.getElementById('close-btn');
+    const overlay = document.getElementById('mobile-overlay');
+    const mobileLinks = document.querySelectorAll('.mobile-nav-links a');
+
+    menuBtn.addEventListener('click', () => {
+        overlay.style.display = 'block';
+        document.body.style.overflow = 'hidden'; // Prevent scroll
+    });
+
+    const closeDrawer = () => {
+        overlay.style.display = 'none';
+        document.body.style.overflow = 'auto';
+    };
+
+    closeBtn.addEventListener('click', closeDrawer);
+    mobileLinks.forEach(link => link.addEventListener('click', closeDrawer));
+
+    // 2. Sticky Header Logic
     const navbar = document.getElementById('navbar');
     window.addEventListener('scroll', () => {
         if (window.scrollY > 50) {
@@ -10,49 +29,33 @@ document.addEventListener('DOMContentLoaded', () => {
         }
     });
 
-    // 2. Reveal Animations on Scroll
-    const observerOptions = {
-        threshold: 0.1
-    };
-
+    // 3. Reveal Animations (Intersection Observer)
     const observer = new IntersectionObserver((entries) => {
         entries.forEach(entry => {
             if (entry.isIntersecting) {
                 entry.target.classList.add('active');
             }
         });
-    }, observerOptions);
+    }, { threshold: 0.1 });
 
     document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
 
-    // 3. Current Year for Footer
+    // 4. Set Current Year
     document.getElementById('year').textContent = new Date().getFullYear();
 
-    // 4. Form Submission Simulation
-    const quoteForm = document.getElementById('quote-form');
-    quoteForm.addEventListener('submit', (e) => {
+    // 5. Form Submission Simulation
+    const form = document.getElementById('quote-form');
+    form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const btn = quoteForm.querySelector('button');
-        const originalText = btn.textContent;
-        
-        btn.textContent = "Sending...";
+        const btn = form.querySelector('button');
+        btn.textContent = "Sending Request...";
         btn.disabled = true;
 
         setTimeout(() => {
-            alert("Thank you! Your quote request has been sent. Our team will contact you shortly.");
-            quoteForm.reset();
-            btn.textContent = originalText;
+            alert("Thank you! Your inquiry has been sent. Platinum Events will contact you shortly.");
+            form.reset();
+            btn.textContent = "Submit Inquiry";
             btn.disabled = false;
         }, 1500);
-    });
-
-    // 5. Smooth Scroll for Links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            e.preventDefault();
-            document.querySelector(this.getAttribute('href')).scrollIntoView({
-                behavior: 'smooth'
-            });
-        });
     });
 });
